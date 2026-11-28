@@ -105,7 +105,8 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
   const aSombra = { spr: toSpr(A.arbolSombra), meta: {} as Record<string, Meta> };
   void aSombra;
   const suelo = await Promise.all(Array.from({ length: D.nf as number }, (_, f) => loadImage(`generados/isla_${key}_${f}.png`)));
-  const [redSombra, redVentana, redPajaros, redGlobitos, rLuzVen, rLuzEsc, rLuzRel, rLuzPue, rLuzEng, rBandera, rHumo, rLuc1, rLuc2] = await Promise.all([REDACCION.files.sombra, REDACCION.files.ventanaOn, REDACCION.files.pajaros, REDACCION.files.globitos, REDACCION.files.luzVentanas, REDACCION.files.luzEscritorio, REDACCION.files.luzReloj, REDACCION.files.luzPuerta, REDACCION.files.luzEngranajes, REDACCION.files.bandera, REDACCION.files.humo, REDACCION.files.luc1, REDACCION.files.luc2].map((f) => loadImage(f)));
+  const vacio = document.createElement("canvas"); // si una imagen no carga, se dibuja vacío en vez de romper el mapa
+  const [redSombra, redVentana, redPajaros, redGlobitos, rLuzVen, rLuzEsc, rLuzRel, rLuzPue, rLuzEng, rBandera, rHumo, rLuc1, rLuc2] = (await Promise.all([REDACCION.files.sombra, REDACCION.files.ventanaOn, REDACCION.files.pajaros, REDACCION.files.globitos, REDACCION.files.luzVentanas, REDACCION.files.luzEscritorio, REDACCION.files.luzReloj, REDACCION.files.luzPuerta, REDACCION.files.luzEngranajes, REDACCION.files.bandera, REDACCION.files.humo, REDACCION.files.luc1, REDACCION.files.luc2].map((f) => loadImage(f)))).map((im) => im ?? vacio);
   const casaImgs = await Promise.all(ids.flatMap((id) => [loadImage(CASITAS_TOP[id].file), loadImage(CASITAS_TOP[id].fileNoche)]));
 
   const S = {

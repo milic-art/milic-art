@@ -56,11 +56,8 @@ export type Discipline = {
   messageStarter: string;
 };
 
-const samplePrices = (a: string, b: string, c: string) => [
-  { name: a, price: "[Precio base]", detail: "[Qué incluye]" },
-  { name: b, price: "[Precio base]", detail: "[Qué incluye]" },
-  { name: c, price: "[Precio base]", detail: "[Qué incluye]" },
-];
+/** Todavía no hay precios fijos: se consultan. Cuando los haya, se cambia "A consultar" por el valor. */
+const consult = (name: string, detail: string) => ({ name, price: "A consultar", detail });
 
 const sampleTestimonials = [
   { quote: "[Frase de ejemplo de una persona o marca con la que trabajaste.]", author: "[Nombre, cargo o cuenta]" },
@@ -140,15 +137,46 @@ export const site = {
     forWhom: "Organizaciones y proyectos que quieren comunicar con claridad, como OLA Productiva.",
     projectsLabel: "Notas e investigaciones",
     projects: [
-      pendingProject("nota o investigación", ["Dónde se publicó", "Fecha", "De qué trata", "Qué descubrió o cambió"]),
-      pendingProject("nota o investigación", ["Dónde se publicó", "Fecha", "De qué trata", "Qué descubrió o cambió"]),
-      pendingProject("nota o investigación", ["Dónde se publicó", "Fecha", "De qué trata", "Qué descubrió o cambió"]),
+      {
+        title: "¿Qué significa hacer negocios de otra manera?",
+        kind: "Newsletter · Edición 04",
+        fields: [
+          { label: "Dónde se publicó", value: "Newsletter de OLA Productiva" },
+          { label: "Fecha", value: "3 de noviembre de 2026" },
+          { label: "De qué trata", value: "Si una empresa puede ser rentable y a la vez cuidar a su comunidad y al ambiente, con los casos de Pacari y South Post." },
+        ],
+        link: "https://www.olaproductiva.com.ar/newsletters/que-significa-hacer-negocios-de-otra-manera",
+      },
+      {
+        title: "¿Qué significa apostar por lo local?",
+        kind: "Newsletter · Edición 03",
+        fields: [
+          { label: "Dónde se publicó", value: "Newsletter de OLA Productiva" },
+          { label: "Fecha", value: "13 de octubre de 2026" },
+          { label: "De qué trata", value: "Por qué el crecimiento no siempre mejora la calidad de vida y qué cambia al acercar las decisiones a las comunidades." },
+        ],
+        link: "https://www.olaproductiva.com.ar/newsletters/que-significa-apostar-por-lo-local",
+      },
+      {
+        title: "OLA Productiva: planificación editorial",
+        kind: "Comunicación editorial",
+        fields: [
+          { label: "Dónde", value: "Equipo de comunicación de OLA Productiva, desde septiembre de 2026" },
+          { label: "Qué hago", value: "Planificación editorial, producción de contenidos y gestión de redes." },
+          { label: "Resultado", value: "[Resultado: alcance, suscriptores, aprendizajes]" },
+        ],
+        link: "https://www.olaproductiva.com.ar",
+      },
     ] as Project[],
     tools: ["[Herramientas de investigación]", "[Herramientas de edición]"],
     extraLabel: "Formación y reconocimientos",
-    extra: ["Licenciatura en Comunicación Social, Universidad FASTA (cursé un año y medio)", "Tecnicatura en Comunicación Audiovisual, UNMdP (empiezo en marzo)", "Newsletters de OLA Productiva (ediciones 03 y 04)"],
+    extra: ["Licenciatura en Comunicación Social, Universidad FASTA (cursé un año y medio)", "Tecnicatura en Comunicación Audiovisual, UNMdP (empiezo en marzo)", "Newsletters de OLA Productiva (ediciones 03 y 04)", "Pasantía de comunicación en MINKA Hábitat"],
     pricesLabel: "Colaboraciones y precios base",
-    prices: samplePrices("[Nota o artículo]", "[Investigación a pedido]", "[Asesoría de comunicación]"),
+    prices: [
+      consult("Nota o artículo", "Redacción de notas y textos para la web."),
+      consult("Newsletter", "Escritura y edición de newsletters."),
+      consult("Planificación editorial", "Calendario, temas y producción de contenidos para una organización."),
+    ],
     testimonialsLabel: "Qué dicen",
     testimonials: sampleTestimonials,
     journal: {
@@ -216,14 +244,28 @@ export const site = {
         ],
         link: "https://somosconsultoras.com.ar",
       },
-      pendingProject("caso", ["Cliente o cuenta", "Objetivo", "Qué hice", "Resultado"]),
+      {
+        title: "OLA Productiva",
+        kind: "Comunicación y redes de una organización",
+        fields: [
+          { label: "Cliente o cuenta", value: "OLA Productiva · equipo de comunicación desde septiembre de 2026" },
+          { label: "Qué hice", value: "Planificación editorial, producción de contenidos y gestión de redes." },
+          { label: "Objetivo", value: "[Objetivo]" },
+          { label: "Resultado", value: "[Resultado: alcance, interacción, crecimiento]" },
+        ],
+        link: "https://www.olaproductiva.com.ar",
+      },
       pendingProject("caso", ["Cliente o cuenta", "Objetivo", "Qué hice", "Resultado"]),
     ] as Project[],
-    tools: ["Canva", "Figma", "Photopea", "CapCut"],
+    tools: ["Canva", "Figma", "Photopea", "CapCut", "Metricool"],
     extraLabel: "Cómo trabajo",
     extra: ["1. Primera reunión por Zoom o Meet para hacer el diagnóstico.", "2. Propuesta con plan y presupuesto.", "3. Producción, gestión y reportes."],
     pricesLabel: "Servicios y precios base",
-    prices: samplePrices("[Pack de piezas para redes]", "[Gestión mensual de redes]", "[Identidad visual]"),
+    prices: [
+      consult("Pack de piezas para redes", "Posteos, carruseles, historias y banners."),
+      consult("Gestión mensual de redes", "Estrategia de contenidos, publicación, community management, métricas y reportes."),
+      consult("Edición de video para reels", "Videos cortos para reels y stories."),
+    ],
     testimonialsLabel: "Qué dicen",
     testimonials: sampleTestimonials,
     ctaLabel: "Escribime por diseño o redes",
@@ -242,6 +284,7 @@ export const site = {
       "Desarrollo webjuegos y prototipos con Godot.",
       "Diseño interfaces UI/UX: pantallas, flujos y prototipos en Figma.",
       "Hago cursores, íconos y mascotas de escritorio en pixel art, a pedido.",
+      "Armo character makers tipo Picrew, para que cada persona cree su personaje.",
       "Armo kits para crear páginas: un zip con el código y una guía paso a paso, para personalizar sin programar.",
     ],
     forWhom: "Proyectos propios y clientes que quieren algo con identidad.",
@@ -283,11 +326,15 @@ export const site = {
       pendingProject("webjuego o prototipo", ["Rol", "Herramientas", "Problema que resuelve", "Resultado"]),
       pendingProject("proyecto de UI/UX", ["Rol", "Herramientas", "Problema que resuelve", "Resultado"]),
     ] as Project[],
-    tools: ["Figma", "React", "TypeScript", "Godot"],
+    tools: ["Figma", "React", "TypeScript", "Godot", "HTML", "Python y Java (bases)"],
     extraLabel: "Cómo trabajo un proyecto",
     extra: ["[Paso 1: idea y alcance]", "[Paso 2: prototipo]", "[Paso 3: prueba con gente real]"],
     pricesLabel: "Servicios y precios base",
-    prices: samplePrices("[Web simple]", "[Prototipo de UI/UX]", "[Kit para armar páginas (zip)]"),
+    prices: [
+      consult("Web simple", "Portfolio o sitio para un emprendimiento."),
+      consult("Prototipo de UI/UX", "Pantallas, flujos y prototipo en Figma."),
+      { name: "Kit para armar páginas (zip)", price: "[Precio]", detail: "Próximamente." },
+    ],
     testimonialsLabel: "Qué dicen",
     testimonials: sampleTestimonials,
     ctaLabel: "Escribime por una web o un juego",
@@ -347,11 +394,11 @@ export const site = {
   commissions: {
     heading: "Encargos",
     kicker: "Tablón de misiones",
-    status: "Los encargos están cerrados por cuestiones personales y laborales. Por ahora solo hago encargos por Nitro en Discord.",
-    statusTag: "Cerrado",
+    status: "Los encargos están abiertos. Se pagan con Nitro (Discord) o por transferencia. Escribime por Discord y lo coordinamos.",
+    statusTag: "Abiertos",
     intro:
-      "Así van a funcionar los encargos cuando los abra. Los precios son una base. Los valores exactos se publican acá.",
-    payments: "Cobro por MercadoPago o Cuenta DNI, en pesos argentinos. No pido pago por adelantado. Los datos de pago se comparten cuando abra el tablón.",
+      "Así funcionan los encargos. Los precios son una base. Los valores exactos se publican acá.",
+    payments: "Se paga con Nitro (Discord) o por transferencia a MercadoPago o Cuenta DNI. No pido pago por adelantado. Los datos de pago te los paso por Discord.",
     turnaround: "Depende del dibujo. Un boceto tarda de 1 a 4 días.",
     rules: [
       "Después del lineart no acepto cambios grandes.",
@@ -370,9 +417,9 @@ export const site = {
       { name: "Emotes y GIFs simples", price: "[Precio]", detail: "Chiquitos y expresivos.", time: "[Tiempo]" },
     ],
     notDrawing: ["Lo consulto caso por caso. Escribime y te cuento."],
-    availability: "Cerrado por ahora. Abro cuando el portfolio esté listo.",
+    availability: "Abiertos. Escribime por Discord y coordinamos.",
     ctaLabel: "Saludame por Discord",
-    ctaNote: "Podés escribirme aunque el tablón esté cerrado.",
+    ctaNote: "Contame qué querés dibujar y lo hablamos.",
     testimonialsLabel: "Qué dicen",
     testimonials: sampleTestimonials,
     tabGallery: "Galería",
@@ -407,7 +454,8 @@ export const site = {
       "Soy milic: comunicadora y periodista investigadora, diseñadora, community manager, dibujante y programadora. También escribo, edito videos y hago papelería: washi tapes, stickers, memo pads, sticker sheets y prints. Dibujo con debilidad por los chibis.",
     paragraphs: [
       "Comparto mi arte primero en X, y después en Instagram y otras plataformas. Publico en español y en inglés.",
-      "Estoy armando este portfolio. Por eso los encargos están cerrados. Cuando esté listo, los abro y publico las reglas y los precios.",
+      "Trabajo en el equipo de comunicación de OLA Productiva y en la comunicación de Somos Consultoras, y hago freelance como community manager, diseñadora web e ilustradora.",
+      "Estoy armando este portfolio. Los encargos están abiertos por Discord. Cuando el portfolio esté listo, publico las reglas y los precios completos.",
     ],
     nowLabel: "Novedades",
     now: ["Noviembre de 2026: armando este portfolio y dibujando a Clocky.", "Noviembre de 2026: aprendiendo Figma y pixel art."],
