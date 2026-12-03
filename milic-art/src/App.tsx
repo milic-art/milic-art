@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hints, site, type PlaceId } from "./content";
-import { GuideCompanion, ListView, MobileDock, SiteHeader } from "./components/SiteChrome";
+import { GuideCompanion, ListView, MobileDock, SiteHeader, Welcome } from "./components/SiteChrome";
 import { MapStage } from "./components/MapStage";
 import { PlacePanel } from "./components/PlacePanel";
 import { useClocky } from "./components/useClocky";
@@ -44,6 +44,13 @@ export default function App() {
   const [clockyAt, setClockyAt] = useState<PlaceId | null>(null);
   const [walking, setWalking] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const [welcome, setWelcome] = useState(() => {
+    try { return window.sessionStorage.getItem("milicenda-bienvenida") !== "1"; } catch { return true; }
+  });
+  const closeWelcome = useCallback(() => {
+    setWelcome(false);
+    try { window.sessionStorage.setItem("milicenda-bienvenida", "1"); } catch { /* sin almacenamiento */ }
+  }, []);
   const [casitaTab, setCasitaTab] = useState<"sobre" | "contacto">("sobre");
   const [preset, setPreset] = useState<string | null>(null);
   const portrait = usePortrait();
@@ -234,6 +241,8 @@ export default function App() {
       </div>
 
       <MobileDock activeId={activeId} onOpen={openPlace} />
+
+      {welcome && <Welcome onMap={closeWelcome} onList={() => { closeWelcome(); setListOpen(true); }} />}
 
       {listOpen && <ListView onPick={openPlace} onClose={() => setListOpen(false)} onWrite={() => openContact()} />}
 

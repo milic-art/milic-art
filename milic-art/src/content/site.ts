@@ -96,7 +96,7 @@ export const site = {
       "Arrastrá el mapa para mirar más de cerca.",
       "Cada edificio es un trabajo distinto. Tocá el que te interese.",
       "Si querés ir directo a algo, probá el botón Ver como lista.",
-      "¿Querés escribirme? El buzón está en la Casita.",
+      "¿Querés escribirme? El buzón está en Sobre mí.",
     ],
     lines: {
       periodismo: "Acá se investiga y se escribe. ¡Silencio, por favor!",
@@ -115,17 +115,17 @@ export const site = {
     zoomHint: "Scroll o pellizco para acercar",
     /** x, y: lugar en pantallas anchas. px, py: lugar en pantallas altas (celular). */
     places: [
-      { id: "periodismo" as PlaceId, name: "Redacción", short: "Redacción", blurb: "Periodismo e investigación", x: 20, y: 30, px: 57, py: 22, image: "" },
-      { id: "diseno" as PlaceId, name: "Estudio", short: "Estudio", blurb: "Diseño y redes sociales", x: 50, y: 24, px: 43, py: 36, image: "" },
-      { id: "dibujo" as PlaceId, name: "Taller de dibujo", short: "Dibujo", blurb: "Galería, encargos y papelería", x: 80, y: 30, px: 57, py: 50, image: "" },
-      { id: "programacion" as PlaceId, name: "Laboratorio", short: "Lab", blurb: "Webs, juegos y UI/UX", x: 28, y: 74, px: 43, py: 64, image: "" },
-      { id: "casita" as PlaceId, name: "Casita", short: "Casita", blurb: "Sobre mí y contacto", x: 72, y: 74, px: 57, py: 78, image: "" },
+      { id: "periodismo" as PlaceId, name: "Periodismo", short: "Periodismo", blurb: "Notas e investigaciones", x: 20, y: 30, px: 57, py: 22, image: "" },
+      { id: "diseno" as PlaceId, name: "Diseño y redes", short: "Diseño", blurb: "Piezas y redes sociales", x: 50, y: 24, px: 43, py: 36, image: "" },
+      { id: "dibujo" as PlaceId, name: "Dibujo y encargos", short: "Dibujo", blurb: "Galería, encargos y papelería", x: 80, y: 30, px: 57, py: 50, image: "" },
+      { id: "programacion" as PlaceId, name: "Programación", short: "Código", blurb: "Webs, juegos y UI/UX", x: 28, y: 74, px: 43, py: 64, image: "" },
+      { id: "casita" as PlaceId, name: "Sobre mí", short: "Sobre mí", blurb: "Quién soy y contacto", x: 72, y: 74, px: 57, py: 78, image: "" },
     ],
   },
 
   /* ---------------------------------------------------------- periodismo */
   periodismo: {
-    heading: "Redacción",
+    heading: "Periodismo",
     kicker: "Periodismo e investigación",
     intro:
       "Soy comunicadora y periodista investigadora. Acá están mis notas e investigaciones y los newsletters que escribo para OLA Productiva, sobre sostenibilidad y negocios de triple impacto.",
@@ -183,7 +183,7 @@ export const site = {
       label: "Blog y newsletter",
       intro: "Acá publico mis textos: las ediciones del newsletter de OLA Productiva y mis propias entradas.",
       openLabel: "Abrir el blog",
-      backLabel: "Volver a Redacción",
+      backLabel: "Volver a Periodismo",
       listLabel: "Todas las entradas",
       items: [
         {
@@ -219,7 +219,7 @@ export const site = {
 
   /* -------------------------------------------------------------- diseño */
   diseno: {
-    heading: "Estudio",
+    heading: "Diseño y redes",
     kicker: "Diseño y redes sociales",
     intro:
       "Diseño piezas gráficas y gestiono redes sociales como community manager. Trabajo con consultoras, organizaciones y emprendimientos que quieren comunicar mejor.",
@@ -275,7 +275,7 @@ export const site = {
 
   /* -------------------------------------------------------- programación */
   programacion: {
-    heading: "Laboratorio",
+    heading: "Programación",
     kicker: "Webs, juegos y UI/UX",
     intro:
       "Programo webs y webjuegos y diseño interfaces (UI/UX). Esta página es uno de mis proyectos. Me gusta construir cosas con personalidad: mapas, mascotas, cursores y juegos chiquitos.",
@@ -524,6 +524,11 @@ export const site = {
     copyFail: "No pude copiar. Seleccioná el texto y copialo a mano.",
   },
 
+  welcome: {
+    title: "¡Hola! Esto es Milicenda",
+    text: "Soy milic: periodista, diseñadora, dibujante y programadora. Este mapa es mi portfolio y cada casita es un trabajo distinto.",
+    hint: "Podés recorrerlo tocando las casitas, o ir directo a la lista.",
+  },
   labels: {
     menu: "Lugares",
     openPlace: "Abrir",
@@ -547,6 +552,7 @@ export const site = {
     visit: "Abrir proyecto",
     basePrices: "Precio base",
     list: "Ver como lista",
+    welcomeMap: "Recorrer el mapa",
     map: "Ver mapa",
     write: "Escribime",
     tabAbout: "Sobre mí",

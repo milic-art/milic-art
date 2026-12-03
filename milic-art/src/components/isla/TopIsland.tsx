@@ -131,6 +131,10 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
   let pending = false;
   let nTarget = nightFactorFromClock();
   let n = nTarget;
+  // puerta que se abre (4 cuadros de 11x17) y objetos sueltos (banquito, buzón, maceta; 12x9 cada uno) de la Redacción
+  const [imPuerta, imVar] = await Promise.all([loadImage("generados/redaccion_puerta_abre.png"), loadImage("generados/redaccion_variantes.png")]);
+  const sPuerta = toSpr(imPuerta), sVar = toSpr(imVar);
+  let puertaA = 0, puertaT = 0;
   let hover: PlaceId | null = initial.hover;
   let visitedSet = new Set<PlaceId>();
   let foundSet = new Set<string>();
@@ -357,6 +361,10 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
     const dX = x0 + h.c.puerta;
     if (sen) objects.push({ x: bx, y: -1, fn: (_g, st) => put(aCasEx.spr, sen.x, sen.y, sen.w, sen.h, dX - sen.w / 2, by - 2, st) });
     if (fel) objects.push({ x: bx, y: by + 1, fn: (_g, st) => put(aCasEx.spr, fel.x, fel.y, fel.w, fel.h, dX - fel.w / 2, by - 3, st) });
+    if (h.id === "periodismo") {
+      // banquito a la izquierda, maceta y buzón a la derecha de la puerta
+      for (const [vi, ox] of [[0, -44], [4, 36], [2, 50]] as [number, number][]) objects.push({ x: bx + ox, y: by + 1, fn: (_g, st) => put(sVar, vi * 12, 0, 12, 9, dX + ox - 6, by - 8, st) });
+    }
     objects.push({ x: bx, y: by, fn: (gg, st) => {
       const fr = Math.floor((st.t * 1000) / h.c.ms) % h.c.frames;
       const hov = st.hover === h.id;
@@ -378,6 +386,13 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
         for (const [ddx, ddy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) gg.drawImage(sil, x0 + ddx, y0 + ddy + bounce);
       }
       put(h.spr, fr * h.c.fw, 0, h.c.fw, h.c.fh, x0, y0 + bounce, st);
+      if (h.id === "periodismo") {
+        // puerta: se abre sola al pasar el mouse (0 cerrada, 3 abierta)
+        const dt = Math.min(0.1, Math.max(0, st.t - puertaT)); puertaT = st.t;
+        puertaA = Math.max(0, Math.min(3, puertaA + (hov && !st.still ? 1 : -1) * dt / 0.12));
+        const pf = hov && st.still ? 3 : Math.round(puertaA);
+        if (pf > 0) put(sPuerta, pf * 11, 0, 11, 17, x0 + 33, y0 + 104 + bounce, st);
+      }
       if (h.id === "periodismo") {
         // capas de luz de noche (colores que no se oscurecen): engranajes, ventanas, escritorio, reloj
         if (st.n > 0.02) {

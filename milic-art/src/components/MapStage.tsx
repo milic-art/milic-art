@@ -211,8 +211,8 @@ export function MapStage({ places, activeId, onOpen, onHover, portrait, clockyAt
 
       const next = clamp({
         s,
-        x: w / 2 - layout.focus.x * s,
-        y: h / 2 + Math.min(34, h * 0.04) - layout.focus.y * s,
+        x: w / 2 + (portrait ? 70 : 0) - layout.focus.x * s,
+        y: h / 2 + Math.min(34, h * 0.04) + (portrait ? 130 : 0) - layout.focus.y * s,
       });
 
       if (animate && layerRef.current) {
@@ -534,11 +534,12 @@ export function MapStage({ places, activeId, onOpen, onHover, portrait, clockyAt
                 }}
                 style={{ transformOrigin: "top center", willChange: "transform" }}
                 data-on={isActive || isHovered}
-                className={`place-label absolute left-1/2 ${clockyAt === place.id ? "top-[calc(100%+44px)]" : place.id === "periodismo" ? "top-[calc(100%+14px)]" : "top-[calc(100%+6px)]"} z-10 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 border-ink px-3 py-1 font-display text-[15px] font-bold leading-none shadow-[0_3px_0_rgba(75,58,42,0.8)] transition-colors duration-200 ${
+                className={`place-label absolute left-1/2 ${clockyAt === place.id ? "top-[calc(100%+44px)]" : place.id === "periodismo" ? "top-[calc(100%+14px)]" : "top-[calc(100%+6px)]"} z-10 inline-flex -translate-x-1/2 flex-col items-center gap-[3px] whitespace-nowrap rounded-2xl border-2 border-ink px-3 py-1 font-display text-[15px] font-bold leading-none shadow-[0_3px_0_rgba(75,58,42,0.8)] transition-colors duration-200 ${
                   isActive || isHovered ? "bg-orange-deep text-chalk" : "bg-chalk text-ink"
                 } group-focus-visible:ring-4 group-focus-visible:ring-orange/60`}
               >
                 {place.name}
+                <span className={`text-[10.5px] font-semibold leading-none ${isActive || isHovered ? "text-chalk/90" : "text-ink-soft"}`}>{place.blurb}</span>
               </span>
             </button>
           );
@@ -648,7 +649,9 @@ export function MapStage({ places, activeId, onOpen, onHover, portrait, clockyAt
         <button
           type="button"
           onClick={toggleMusic}
-          className="zoom-peg flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink shadow-[0_3px_0_rgba(75,58,42,0.8)]"
+          className="zoom-peg hidden h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-paper text-ink shadow-[0_3px_0_rgba(75,58,42,0.8)]"
+          aria-hidden="true"
+          tabIndex={-1}
           aria-label={music ? "Música: encendida. Tocá para apagar" : "Música: apagada. Tocá para encender"}
           aria-pressed={music}
           title="Musiquita lofi"

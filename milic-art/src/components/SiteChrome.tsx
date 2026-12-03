@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { site, type PlaceId } from "../content";
 import { ClockyArt } from "./ClockyArt";
 
@@ -269,6 +270,37 @@ export function GuideCompanion({
         <p className="text-[12.5px] font-semibold leading-snug text-ink sm:text-[13.5px]" aria-live="polite">
           {line}
         </p>
+      </div>
+    </div>
+  );
+}
+
+/** Pantalla de bienvenida: dos caminos, recorrer el mapa o ir a la lista. */
+export function Welcome({ onMap, onList }: { onMap: () => void; onList: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onMap(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onMap]);
+  return (
+    <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4" role="dialog" aria-modal="true" aria-label={site.welcome.title}>
+      <div className="bubble-in w-full max-w-[380px] rounded-3xl border-2 border-ink bg-chalk p-5 text-center shadow-[0_6px_0_rgba(75,58,42,0.8)]">
+        <div className="relative mx-auto mb-3 h-20 w-20 overflow-hidden rounded-full border-2 border-ink bg-orange-soft">
+          <span className="absolute left-1/2 top-[58%] block w-[190%] -translate-x-1/2 -translate-y-1/2">
+            <ClockyArt state="awake" />
+          </span>
+        </div>
+        <h2 className="font-display text-[22px] font-extrabold leading-tight text-ink">{site.welcome.title}</h2>
+        <p className="mt-2 text-[14px] font-semibold leading-snug text-ink">{site.welcome.text}</p>
+        <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft">{site.welcome.hint}</p>
+        <div className="mt-4 flex flex-col gap-2">
+          <button type="button" onClick={onMap} autoFocus className="stamp-btn min-h-[46px] rounded-xl border-2 border-ink bg-orange-deep px-4 font-display text-[14px] font-bold text-chalk shadow-[0_4px_0_rgba(75,58,42,0.7)]">
+            {site.labels.welcomeMap}
+          </button>
+          <button type="button" onClick={onList} className="stamp-btn min-h-[46px] rounded-xl border-2 border-ink bg-paper px-4 font-display text-[14px] font-bold text-ink shadow-[0_4px_0_rgba(75,58,42,0.55)]">
+            {site.labels.list}
+          </button>
+        </div>
       </div>
     </div>
   );

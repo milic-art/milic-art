@@ -860,7 +860,7 @@ function DibujoBody({ onContact }: { onContact: (preset: string) => void }) {
   ];
   return (
     <div>
-      <div role="tablist" aria-label="Taller de dibujo" className="mb-4 flex gap-1.5">
+      <div role="tablist" aria-label="Dibujo y encargos" className="mb-4 flex gap-1.5">
         {tabs.map((item) => (
           <button
             key={item.id}
@@ -894,7 +894,7 @@ function CasitaBody({ tab, onTab, preset }: { tab: "sobre" | "contacto"; onTab: 
   ];
   return (
     <div>
-      <div role="tablist" aria-label="Casita" className="mb-4 flex gap-1.5">
+      <div role="tablist" aria-label="Sobre mí" className="mb-4 flex gap-1.5">
         {tabs.map((item) => (
           <button
             key={item.id}
@@ -924,9 +924,9 @@ function CasitaBody({ tab, onTab, preset }: { tab: "sobre" | "contacto"; onTab: 
 const titles: Record<PlaceId, { title: string; kicker: string }> = {
   periodismo: { title: site.periodismo.heading, kicker: site.periodismo.kicker },
   diseno: { title: site.diseno.heading, kicker: site.diseno.kicker },
-  dibujo: { title: "Taller de dibujo", kicker: "Galería, encargos y papelería" },
+  dibujo: { title: "Dibujo y encargos", kicker: "Galería, encargos y papelería" },
   programacion: { title: site.programacion.heading, kicker: site.programacion.kicker },
-  casita: { title: "Casita", kicker: "Sobre mí y contacto" },
+  casita: { title: "Sobre mí", kicker: "Sobre mí y contacto" },
 };
 
 export function PlacePanel({
