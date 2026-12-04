@@ -293,16 +293,22 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
       const bob = still ? 0 : Math.round(Math.sin(t * 3) * 2);
       const x = Math.round(cx), y = Math.round(cy + bob);
       gg.fillStyle = "#2e1b14";
-      gg.fillRect(x - 2, y - 4, 5, 9); gg.fillRect(x - 4, y - 2, 9, 5);
+      gg.fillRect(x - 2, y - 7, 5, 15); gg.fillRect(x - 7, y - 2, 15, 5); gg.fillRect(x - 4, y - 4, 9, 9);
       gg.fillStyle = "#ffd36b";
-      gg.fillRect(x - 1, y - 3, 3, 7); gg.fillRect(x - 3, y - 1, 7, 3);
+      gg.fillRect(x - 1, y - 6, 3, 13); gg.fillRect(x - 6, y - 1, 13, 3); gg.fillRect(x - 3, y - 3, 7, 7);
       gg.fillStyle = "#fff6d6";
-      gg.fillRect(x, y - 1, 1, 3); gg.fillRect(x - 1, y, 3, 1);
+      gg.fillRect(x, y - 4, 1, 9); gg.fillRect(x - 4, y, 9, 1); gg.fillRect(x - 1, y - 1, 3, 3);
     };
     const glow = (id: string, y: number, x: number, top: number, draw: (gg: CanvasRenderingContext2D, a: number) => void) => {
       objects.push({ x, y: y - 0.01, fn: (gg, st) => {
         if (foundSet.has(id)) return;
-        draw(gg, still ? 0.95 : 0.6 + 0.4 * Math.abs(Math.sin(st.t * 2.4)));
+        const a = still ? 0.95 : 0.6 + 0.4 * Math.abs(Math.sin(st.t * 2.4));
+        // halo cálido detrás del secreto: se nota aunque el mapa esté alejado
+        const hy = (top + y) / 2, hr = Math.max(26, (y - top) * 0.62);
+        const gr = gg.createRadialGradient(x, hy, 2, x, hy, hr);
+        gr.addColorStop(0, `rgba(255,244,190,${0.55 * a})`); gr.addColorStop(1, "rgba(255,244,190,0)");
+        gg.fillStyle = gr; gg.fillRect(x - hr, hy - hr, hr * 2, hr * 2);
+        draw(gg, a);
         chispa(gg, x, top - 9, st.t);
       } });
     };

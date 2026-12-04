@@ -44,6 +44,8 @@ export function MapStage({ places, activeId, onOpen, onHover, portrait, clockyAt
     try { const m = new URLSearchParams(window.location.search).get("modo"); return m === "noche" ? "night" : m === "dia" ? "day" : "auto"; } catch { return "auto"; }
   });
   const [nightShown, setNightShown] = useState(() => {
+    if (mode === "night") return true;
+    if (mode === "day") return false;
     const h = new Date().getHours();
     return h >= 19 || h < 6;
   });
