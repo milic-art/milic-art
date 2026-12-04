@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hints, site, type PlaceId } from "./content";
-import { GuideCompanion, ListView, MobileDock, SiteHeader, Welcome } from "./components/SiteChrome";
+import { GuideCompanion, ListView, MobileDock, SiteHeader, Welcome, Cargando } from "./components/SiteChrome";
 import { MapStage } from "./components/MapStage";
 import { PlacePanel } from "./components/PlacePanel";
 import { useClocky } from "./components/useClocky";
@@ -44,6 +44,21 @@ export default function App() {
   const [clockyAt, setClockyAt] = useState<PlaceId | null>(null);
   const [walking, setWalking] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const [listo, setListo] = useState(false);
+  const [cargaViva, setCargaViva] = useState(true);
+  useEffect(() => {
+    const t0 = performance.now();
+    let t: number | undefined;
+    const fin = () => { window.clearTimeout(t); t = window.setTimeout(() => setListo(true), Math.max(0, 700 - (performance.now() - t0))); };
+    window.addEventListener("milicenda-listo", fin);
+    const tope = window.setTimeout(() => setListo(true), 8000); // si algo tarda de más, el mapa se muestra igual
+    return () => { window.removeEventListener("milicenda-listo", fin); window.clearTimeout(tope); window.clearTimeout(t); };
+  }, []);
+  useEffect(() => {
+    if (!listo) return;
+    const t = window.setTimeout(() => setCargaViva(false), 600);
+    return () => window.clearTimeout(t);
+  }, [listo]);
   const [welcome, setWelcome] = useState(() => {
     try { return window.sessionStorage.getItem("milicenda-bienvenida") !== "1"; } catch { return true; }
   });
@@ -241,6 +256,8 @@ export default function App() {
       </div>
 
       <MobileDock activeId={activeId} onOpen={openPlace} />
+
+      {cargaViva && <Cargando listo={listo} />}
 
       {welcome && <Welcome onMap={closeWelcome} onList={() => { closeWelcome(); setListOpen(true); }} />}
 

@@ -305,3 +305,25 @@ export function Welcome({ onMap, onList }: { onMap: () => void; onList: () => vo
     </div>
   );
 }
+
+/** Pantalla de carga: se va sola cuando el mapa está listo (o a los pocos segundos, por las dudas). */
+export function Cargando({ listo }: { listo: boolean }) {
+  return (
+    <div
+      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-paper transition-opacity duration-500 ${listo ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      role="status"
+      aria-live="polite"
+      aria-hidden={listo}
+    >
+      <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-ink bg-orange-soft shadow-[0_4px_0_rgba(75,58,42,0.7)]">
+        <span className="absolute left-1/2 top-[58%] block w-[190%] -translate-x-1/2 -translate-y-1/2">
+          <ClockyArt state="awake" />
+        </span>
+      </div>
+      <p className="font-display text-[18px] font-extrabold text-ink">{site.loading.text}</p>
+      <div className="h-3 w-48 overflow-hidden rounded-full border-2 border-ink bg-chalk">
+        <div className="carga-barra h-full w-1/3 bg-orange-deep" />
+      </div>
+    </div>
+  );
+}

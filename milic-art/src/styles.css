@@ -562,3 +562,11 @@
 .clocky-walker {
   filter: drop-shadow(0 0 2px rgba(255, 250, 225, 0.95)) drop-shadow(0 0 5px rgba(255, 250, 225, 0.55)) drop-shadow(0 4px 0 rgba(75, 58, 42, 0.18));
 }
+
+/* pantalla de carga */
+@keyframes carga-barra {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+.carga-barra { animation: carga-barra 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .carga-barra { animation: none; transform: none; width: 100%; } }

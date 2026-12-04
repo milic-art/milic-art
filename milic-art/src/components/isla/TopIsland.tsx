@@ -736,6 +736,7 @@ export function TopIsland({ portrait, mode, hoverId, visited, found, onReady }: 
       e.setVisited(live.current.visited ?? []);
       e.setFound(live.current.found ?? []);
       onReady?.({ setParallax: e.setParallax });
+      window.dispatchEvent(new Event("milicenda-listo"));
     });
     return () => {
       dead = true;

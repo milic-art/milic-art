@@ -524,6 +524,7 @@ export const site = {
     copyFail: "No pude copiar. Seleccioná el texto y copialo a mano.",
   },
 
+  loading: { text: "Cargando Milicenda…" },
   welcome: {
     title: "¡Hola! Esto es Milicenda",
     text: "Soy milic: periodista, diseñadora, dibujante y programadora. Este mapa es mi portfolio y cada casita es un trabajo distinto.",
