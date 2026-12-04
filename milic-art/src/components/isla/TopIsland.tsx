@@ -288,38 +288,51 @@ async function createEngine(canvas: HTMLCanvasElement, portrait: boolean, initia
   // secretos: cada uno tiene un lugar fijo y un borde blanco que titila hasta que se encuentra
   {
     const S = (D as unknown as { secretos?: { frutal: [string, number, number]; tronco: [string, number, number]; flor: [string, number, number] } }).secretos;
-    const glow = (id: string, y: number, x: number, draw: (gg: CanvasRenderingContext2D, a: number) => void) => {
+    // estrellita amarilla que sube y baja sobre cada secreto sin encontrar, para que se reconozcan de lejos
+    const chispa = (gg: CanvasRenderingContext2D, cx: number, cy: number, t: number) => {
+      const bob = still ? 0 : Math.round(Math.sin(t * 3) * 2);
+      const x = Math.round(cx), y = Math.round(cy + bob);
+      gg.fillStyle = "#2e1b14";
+      gg.fillRect(x - 2, y - 4, 5, 9); gg.fillRect(x - 4, y - 2, 9, 5);
+      gg.fillStyle = "#ffd36b";
+      gg.fillRect(x - 1, y - 3, 3, 7); gg.fillRect(x - 3, y - 1, 7, 3);
+      gg.fillStyle = "#fff6d6";
+      gg.fillRect(x, y - 1, 1, 3); gg.fillRect(x - 1, y, 3, 1);
+    };
+    const glow = (id: string, y: number, x: number, top: number, draw: (gg: CanvasRenderingContext2D, a: number) => void) => {
       objects.push({ x, y: y - 0.01, fn: (gg, st) => {
         if (foundSet.has(id)) return;
-        draw(gg, still ? 0.85 : 0.5 + 0.5 * Math.abs(Math.sin(st.t * 2.4)));
+        draw(gg, still ? 0.95 : 0.6 + 0.4 * Math.abs(Math.sin(st.t * 2.4)));
+        chispa(gg, x, top - 9, st.t);
       } });
     };
     const rim = (gg: CanvasRenderingContext2D, c: HTMLCanvasElement, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, a: number) => {
       const sil = silueta(c, sx, sy, sw, sh, "#ffffff");
       gg.globalAlpha = a;
-      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]]) gg.drawImage(sil, Math.round(dx) + ox, Math.round(dy) + oy);
+      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) gg.drawImage(sil, Math.round(dx) + ox, Math.round(dy) + oy);
       gg.globalAlpha = 1;
     };
     if (S) {
       const [fk, fx, fy] = S.frutal;
       const q = "arbol_" + fk.slice(3), fc = aBq.meta[`${q}_copa`], ft = aBq.meta[`${q}_tronco`];
-      if (fc && ft) glow("frutal", fy, fx, (gg, a) => { rim(gg, aBq.spr.day, ft.x, ft.y, ft.w, ft.h, fx - 32, fy - 78, a); rim(gg, aBq.spr.day, fc.x, fc.y, fc.w, fc.h, fx - 32, fy - 78, a); });
+      if (fc && ft) glow("frutal", fy, fx, fy - 78, (gg, a) => { rim(gg, aBq.spr.day, ft.x, ft.y, ft.w, ft.h, fx - 32, fy - 78, a); rim(gg, aBq.spr.day, fc.x, fc.y, fc.w, fc.h, fx - 32, fy - 78, a); });
       const [tk, tx, ty] = S.tronco, tf = findAt(tk);
-      if (tf) glow("tronco", ty, tx, (gg, a) => rim(gg, tf[0].spr.day, tf[1].x, tf[1].y, tf[1].w, tf[1].h, tx - tf[1].w / 2, ty - tf[1].h, a));
+      if (tf) glow("tronco", ty, tx, ty - tf[1].h, (gg, a) => rim(gg, tf[0].spr.day, tf[1].x, tf[1].y, tf[1].w, tf[1].h, tx - tf[1].w / 2, ty - tf[1].h, a));
       const [gk, gx, gy] = S.flor, gm = aGira.meta[gk];
       const gi = (D.girasoles as { x: number; y: number; g: string }[]).findIndex((o) => o.x === gx && o.y === gy);
-      if (gm) glow("flor", gy, gx, (gg, a) => {
+      if (gm) glow("flor", gy, gx, gy - gm.h, (gg, a) => {
         const fr = gm.frames ? gm.frames[still ? 0 : (Math.floor(Math.floor(((performance.now() - t0) / 1000) * 2.5 + gi) % 2) % gm.frames.length)] : gm;
         rim(gg, aGira.spr.day, fr.x, fr.y, gm.w, gm.h, gx - gm.w / 2, gy - gm.h, a);
       });
     }
     // puerta del jueguito
     const pu = (D.props as { k: string; x: number; y: number }[]).find((q) => q.k === "arbol_grande_puerta"), PT = aD3.meta["arbol_puerta"];
-    if (pu && PT) glow("puerta", pu.y, pu.x, (gg, a) => rim(gg, aD3.spr.day, PT.x, PT.y, PT.w, PT.h, pu.x - PT.w / 2, pu.y - 90, a));
+    if (pu && PT) glow("puerta", pu.y, pu.x, pu.y - 90, (gg, a) => rim(gg, aD3.spr.day, PT.x, PT.y, PT.w, PT.h, pu.x - PT.w / 2, pu.y - 90, a));
     // estanque: destellos blancos alrededor de la orilla
     const [wcx, wcy, wrx, wry] = D.pond as number[];
     objects.push({ x: wcx, y: wcy + 30, fn: (gg, st) => {
       if (foundSet.has("estanque")) return;
+      chispa(gg, wcx, wcy - wry - 12, st.t);
       const a = still ? 0.85 : 1;
       for (let i = 0; i < 10; i++) {
         const ang = (i / 10) * Math.PI * 2 + (still ? 0 : st.t * 0.25);
