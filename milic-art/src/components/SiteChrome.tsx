@@ -293,6 +293,10 @@ export function Welcome({ onMap, onList }: { onMap: () => void; onList: () => vo
         <h2 className="font-display text-[22px] font-extrabold leading-tight text-ink">{site.welcome.title}</h2>
         <p className="mt-2 text-[14px] font-semibold leading-snug text-ink">{site.welcome.text}</p>
         <p className="mt-1.5 text-[12.5px] leading-snug text-ink-soft">{site.welcome.hint}</p>
+        <p className="mt-3 rounded-xl border-2 border-ink/25 bg-paper px-3 py-2 text-left text-[12.5px] font-semibold leading-snug text-ink">
+          <span className="font-display font-extrabold">Versión de prueba. </span>
+          {site.welcome.notice}
+        </p>
         <div className="mt-4 flex flex-col gap-2">
           <button type="button" onClick={onMap} autoFocus className="stamp-btn min-h-[46px] rounded-xl border-2 border-ink bg-orange-deep px-4 font-display text-[14px] font-bold text-chalk shadow-[0_4px_0_rgba(75,58,42,0.7)]">
             {site.labels.welcomeMap}

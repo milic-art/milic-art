@@ -529,6 +529,7 @@ export const site = {
     title: "¡Hola! Esto es Milicenda",
     text: "Soy milic: periodista, diseñadora, dibujante y programadora. Este mapa es mi portfolio y cada casita es un trabajo distinto.",
     hint: "Podés recorrerlo tocando las casitas, o ir directo a la lista.",
+    notice: "Es una primera versión, pensada para probar cómo funciona la página y no la información escrita. Los textos todavía están en proceso.",
   },
   labels: {
     menu: "Lugares",
