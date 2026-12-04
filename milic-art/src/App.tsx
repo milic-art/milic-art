@@ -37,6 +37,8 @@ export default function App() {
   const clocky = useClocky();
   const [visited, setVisited] = useState<PlaceId[]>([]);
   const [secrets, setSecrets] = useState<string[]>(() => {
+    // para volver a ver los secretos sin encontrar: agregar #reiniciar-secretos al final del link y recargar
+    try { if (window.location.hash === "#reiniciar-secretos") { window.localStorage.removeItem("milicenda-secretos"); return []; } } catch { /* sin almacenamiento */ }
     try { const v = JSON.parse(window.localStorage.getItem("milicenda-secretos") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
   });
   const [secretFlash, setSecretFlash] = useState(false);
