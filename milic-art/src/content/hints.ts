@@ -1,8 +1,9 @@
-/** New small texts added from the UI/UX research. Edit freely. */
+/** Textos chicos de ayuda. Editalos cuando quieras. */
 export const hints = {
-  welcome: "Tap any glowing place to open it. Drag the map to look around.",
-  welcomeDismiss: "Got it",
-  discovered: (n: number, total: number) => `${n} of ${total} places visited`,
-  yawn: "*yaaawn*",
-  allDiscovered: "You visited every place. Thanks for wandering!",
+  discovered: (n: number, total: number) => `${n} de ${total} lugares visitados`,
+  secrets: (n: number, total: number) => `${n} de ${total} secretos encontrados`,
+  allSecrets: "¡Encontraste todos los secretos!",
+  newSecret: "¡Secreto nuevo!",
+  allDiscovered: "¡Visitaste todos los lugares! Gracias por recorrer.",
+  listIntro: "Todos los lugares, sin mapa. Tocá el que quieras abrir.",
 };

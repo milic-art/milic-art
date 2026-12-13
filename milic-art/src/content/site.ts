@@ -1,127 +1,361 @@
+import halloweenOc from "../assets/halloween-oc.jpg";
+import minccinoImg from "../assets/minccino.jpg";
+import chibiImg from "../assets/chibi.jpg";
+import yujinImg from "../assets/yujin.jpg";
 /**
  * ============================================================
- *  milic_art. ALL site content lives in this one file.
+ *  milic_art. TODO el contenido del sitio vive en este archivo.
  * ============================================================
  *
- *  You can edit anything here without touching the rest of the code.
+ *  Todo lo que está entre [corchetes] es un lugar para completar.
+ *  Los textos que ya son reales (Discord, redes, reglas, herramientas)
+ *  no tienen corchetes.
  *
- *  HOW TO SWAP ARTWORK
- *  1. Drop your drawing into:  public/art/   (e.g. public/art/my-piece.png)
- *  2. Point to it with a leading slash:  image: "/art/my-piece.png"
- *  3. Leave `image` empty ("") to keep the built-in drawn placeholder.
- *
- *  Landmarks on the map work the same way: give a place an `image` path and
- *  your drawing replaces the built-in sticker. `x` and `y` are where it sits,
- *  as a percentage of the map (0 is left / top, 100 is right / bottom).
+ *  Para cambiar un dibujo: ponelo en public/art/ y escribí
+ *  image: "/art/mi-dibujo.png". Si queda "" se ve el dibujo de relleno.
  */
 
-/** A place on the map. `id` is used by the menu and the panels. */
-export type PlaceId = "gallery" | "commissions" | "about" | "contact";
+export type PlaceId = "periodismo" | "diseno" | "dibujo" | "programacion" | "casita";
+
+/** Un proyecto o caso de una disciplina. Todo entre [corchetes] se completa después. */
+export type Project = {
+  title: string;
+  kind: string;
+  fields: { label: string; value: string }[];
+  link: string;
+};
+
+export type Discipline = {
+  heading: string;
+  kicker: string;
+  intro: string;
+  does: string[];
+  forWhom: string;
+  projectsLabel: string;
+  projects: Project[];
+  tools: string[];
+  extraLabel: string;
+  extra: string[];
+  pricesLabel: string;
+  prices: { name: string; price: string; detail: string }[];
+  testimonialsLabel: string;
+  testimonials: { quote: string; author: string }[];
+  /** Solo para Redacción: diario o newsletter. */
+  journal?: {
+    label: string;
+    intro: string;
+    openLabel: string;
+    backLabel: string;
+    listLabel: string;
+    items: { title: string; date: string; tag: string; summary: string; body: string[]; link?: string }[];
+    subscribe: string;
+  };
+  ctaLabel: string;
+  ctaNote: string;
+  /** Mensaje listo para copiar desde Contacto. */
+  messageStarter: string;
+};
+
+/** Todavía no hay precios fijos: se consultan. Cuando los haya, se cambia "A consultar" por el valor. */
+const consult = (name: string, detail: string) => ({ name, price: "A consultar", detail });
+
+const sampleTestimonials = [
+  { quote: "[Frase de ejemplo de una persona o marca con la que trabajaste.]", author: "[Nombre, cargo o cuenta]" },
+  { quote: "[Otra frase de ejemplo.]", author: "[Nombre, cargo o cuenta]" },
+];
+
+const pendingProject = (kind: string, fields: string[]): Project => ({
+  title: "[Título]",
+  kind: `[${kind}]`,
+  fields: fields.map((label) => ({ label, value: `[${label}]` })),
+  link: "",
+});
 
 export const site = {
-  /* ---------------------------------------------------------- brand + page */
   brand: {
     wordmark: "milic_art",
     owner: "Mili",
-    role: "illustrator, designer, developer, writer and community manager",
+    role: "periodista investigadora, diseñadora, dibujante y programadora",
     mapName: "Milicenda",
-    mapNote: "A map of everything I make",
-    footerNote: "All artwork belongs to milic_art. Please do not repost without credit.",
-    builtNote: "Drawn and built little by little.",
+    mapNote: "El mapa de todo lo que hago",
+    footerNote: "Los dibujos, diseños y textos propios pertenecen a milic_art. Los newsletters pertenecen a OLA Productiva. Por favor, no los repostees sin dar crédito.",
+    builtNote: "Dibujado y armado de a poquito.",
   },
 
-  /** Browser tab + link preview text. */
   meta: {
-    title: "milic_art | Milicenda",
+    title: "milic_art | Periodismo, diseño, dibujo y programación",
     description:
-      "The portfolio of milic_art: illustration, design, code and writing, inside a drawn map you can explore.",
+      "Portfolio de milic_art: periodismo de investigación, diseño y redes sociales, dibujo, papelería y programación de webs y juegos.",
   },
 
-  /* ------------------------------------------------------------- mascot */
   mascot: {
     name: "Clocky",
-    role: "map guide",
-    /** Clocky is a croc, not a person: these are sounds and little actions. */
-    greeting: "*yawn* ...oh! Hi! Pick a place to explore.",
-    /** Shown one at a time, gently rotating while nothing else is happening. */
+    role: "guía del mapa",
+    greeting: "¡Hola! Tocá un edificio y te llevo.",
     idle: [
-      "Drag the map if you want a closer look.",
-      "Every building opens a little page. Go on, poke one.",
-      "*sniffs a sunflower*",
-      "*chases a petal and misses*",
+      "Arrastrá el mapa para mirar más de cerca.",
+      "Cada edificio es un trabajo distinto. Tocá el que te interese.",
+      "Si querés ir directo a algo, probá el botón Ver como lista.",
+      "¿Querés escribirme? El buzón está en Sobre mí.",
     ],
-    /** Said when a visitor hovers or opens a place. */
     lines: {
-      gallery: "*bounces* Finished drawings in here! Mind the paint.",
-      commissions: "*sits next to the board* Closed for now, but I guard it.",
-      about: "*points a paw* That's where milic lives. And naps.",
-      contact: "*wags tail* Letters! I love letters.",
+      periodismo: "Acá se investiga y se escribe. ¡Silencio, por favor!",
+      diseno: "Acá se diseñan piezas y se cuidan las redes.",
+      dibujo: "¡Dibujos terminados y encargos! Cuidado con la pintura.",
+      programacion: "Acá se arman webs, juegos y pantallas.",
+      casita: "Ahí vive milic. Y ahí está el buzón: ¡me encantan las cartas!",
     },
-    hint: "Shortcuts: press 1 to 4 for places, Esc closes a page.",
-    /** Idea bank for later: sneeze when poked, hide face in paws when idle. */
-    sneeze: "*achoo!*",
-    asleep: "*zzz*",
+    hint: "Atajos: tocá del 1 al 5 para abrir lugares, Esc cierra la página.",
+    poke: "Tocar a Clocky",
   },
 
-  /* ------------------------------------------------------------ the map */
   map: {
-    /** Small scene-setting line under the wordmark. */
-    intro: "Four places, one little world. Wander as much as you like.",
-    dragHint: "Drag to wander",
-    zoomHint: "Scroll or pinch to zoom",
-    /** Dotted trail colours come from the palette in styles.css. */
+    intro: "Cinco lugares, un mundito. Recorrelo como quieras.",
+    dragHint: "Arrastrá para recorrer",
+    zoomHint: "Scroll o pellizco para acercar",
+    /** x, y: lugar en pantallas anchas. px, py: lugar en pantallas altas (celular). */
     places: [
-      {
-        id: "gallery" as PlaceId,
-        name: "Gallery",
-        blurb: "Finished illustrations and work examples",
-        x: 22,
-        y: 36,
-        /** Optional: "/art/my-gallery-landmark.png" */
-        image: "",
-      },
-      {
-        id: "commissions" as PlaceId,
-        name: "Commissions",
-        blurb: "Rules, prices and availability",
-        x: 73,
-        y: 27,
-        image: "",
-      },
-      {
-        id: "about" as PlaceId,
-        name: "About Me",
-        blurb: "Who I am, what I draw, my tools",
-        x: 30,
-        y: 72,
-        image: "",
-      },
-      {
-        id: "contact" as PlaceId,
-        name: "Contact",
-        blurb: "Social media, Discord and email",
-        x: 76,
-        y: 70,
-        image: "",
-      },
+      { id: "periodismo" as PlaceId, name: "Periodismo", short: "Periodismo", blurb: "Notas e investigaciones", x: 20, y: 30, px: 57, py: 22, image: "" },
+      { id: "diseno" as PlaceId, name: "Diseño y redes", short: "Diseño", blurb: "Piezas y redes sociales", x: 50, y: 24, px: 43, py: 36, image: "" },
+      { id: "dibujo" as PlaceId, name: "Dibujo y encargos", short: "Dibujo", blurb: "Galería, encargos y papelería", x: 80, y: 30, px: 57, py: 50, image: "" },
+      { id: "programacion" as PlaceId, name: "Programación", short: "Código", blurb: "Webs, juegos y UI/UX", x: 28, y: 74, px: 43, py: 64, image: "" },
+      { id: "casita" as PlaceId, name: "Sobre mí", short: "Sobre mí", blurb: "Quién soy y contacto", x: 72, y: 74, px: 57, py: 78, image: "" },
     ],
   },
 
-  /* ------------------------------------------------------------ gallery */
+  /* ---------------------------------------------------------- periodismo */
+  periodismo: {
+    heading: "Periodismo",
+    kicker: "Periodismo e investigación",
+    intro:
+      "Soy comunicadora y periodista investigadora. Acá están mis notas e investigaciones y los newsletters que escribo para OLA Productiva, sobre sostenibilidad y negocios de triple impacto.",
+    does: [
+      "Investigo y verifico información sobre sostenibilidad, economía local y comunidad.",
+      "Escribo notas, newsletters y textos para la web.",
+      "Planifico y produzco contenidos editoriales para organizaciones: calendario, textos y redes.",
+    ],
+    forWhom: "Organizaciones y proyectos que quieren comunicar con claridad, como OLA Productiva.",
+    projectsLabel: "Notas e investigaciones",
+    projects: [
+      {
+        title: "¿Qué significa hacer negocios de otra manera?",
+        kind: "Newsletter · Edición 04",
+        fields: [
+          { label: "Dónde se publicó", value: "Newsletter de OLA Productiva" },
+          { label: "Fecha", value: "3 de noviembre de 2026" },
+          { label: "De qué trata", value: "Si una empresa puede ser rentable y a la vez cuidar a su comunidad y al ambiente, con los casos de Pacari y South Post." },
+        ],
+        link: "https://www.olaproductiva.com.ar/newsletters/que-significa-hacer-negocios-de-otra-manera",
+      },
+      {
+        title: "¿Qué significa apostar por lo local?",
+        kind: "Newsletter · Edición 03",
+        fields: [
+          { label: "Dónde se publicó", value: "Newsletter de OLA Productiva" },
+          { label: "Fecha", value: "13 de octubre de 2026" },
+          { label: "De qué trata", value: "Por qué el crecimiento no siempre mejora la calidad de vida y qué cambia al acercar las decisiones a las comunidades." },
+        ],
+        link: "https://www.olaproductiva.com.ar/newsletters/que-significa-apostar-por-lo-local",
+      },
+      {
+        title: "OLA Productiva: planificación editorial",
+        kind: "Comunicación editorial",
+        fields: [
+          { label: "Dónde", value: "Equipo de comunicación de OLA Productiva, desde septiembre de 2026" },
+          { label: "Qué hago", value: "Planificación editorial, producción de contenidos y gestión de redes." },
+          { label: "Resultado", value: "[Resultado: alcance, suscriptores, aprendizajes]" },
+        ],
+        link: "https://www.olaproductiva.com.ar",
+      },
+    ] as Project[],
+    tools: ["[Herramientas de investigación]", "[Herramientas de edición]"],
+    extraLabel: "Formación y reconocimientos",
+    extra: ["Licenciatura en Comunicación Social, Universidad FASTA (cursé un año y medio)", "Tecnicatura en Comunicación Audiovisual, UNMdP (empiezo en marzo)", "Newsletters de OLA Productiva (ediciones 03 y 04)", "Pasantía de comunicación en MINKA Hábitat"],
+    pricesLabel: "Colaboraciones y precios base",
+    prices: [
+      consult("Nota o artículo", "Redacción de notas y textos para la web."),
+      consult("Newsletter", "Escritura y edición de newsletters."),
+      consult("Planificación editorial", "Calendario, temas y producción de contenidos para una organización."),
+    ],
+    testimonialsLabel: "Qué dicen",
+    testimonials: sampleTestimonials,
+    journal: {
+      label: "Blog y newsletter",
+      intro: "Acá publico mis textos: las ediciones del newsletter de OLA Productiva y mis propias entradas.",
+      openLabel: "Abrir el blog",
+      backLabel: "Volver a Periodismo",
+      listLabel: "Todas las entradas",
+      items: [
+        {
+          title: "¿Qué significa hacer negocios de otra manera?",
+          date: "3 de noviembre de 2026",
+          tag: "Newsletter · OLA Productiva · Edición 04",
+          summary: "Si una empresa puede ser rentable y a la vez cuidar a su comunidad y al ambiente. Con los casos de Pacari y South Post.",
+          body: ["Leé la edición completa en la web de OLA Productiva."],
+          link: "https://www.olaproductiva.com.ar/newsletters/que-significa-hacer-negocios-de-otra-manera",
+        },
+        {
+          title: "¿Qué significa apostar por lo local?",
+          date: "13 de octubre de 2026",
+          tag: "Newsletter · OLA Productiva · Edición 03",
+          summary: "Por qué el crecimiento no siempre mejora la calidad de vida y qué cambia al acercar las decisiones a las comunidades.",
+          body: ["Leé la edición completa en la web de OLA Productiva."],
+          link: "https://www.olaproductiva.com.ar/newsletters/que-significa-apostar-por-lo-local",
+        },
+        {
+          title: "[Título de tu primera entrada]",
+          date: "[Fecha]",
+          tag: "[Tema o categoría]",
+          summary: "[Resumen de una línea]",
+          body: ["[Primer párrafo.]", "[Segundo párrafo.]"],
+        },
+      ],
+      subscribe: "[Enlace para suscribirte al newsletter]",
+    },
+    ctaLabel: "Escribime por una nota o investigación",
+    ctaNote: "Contame de qué se trata y te respondo.",
+    messageStarter: "Hola Mili, te escribo por una nota o investigación periodística: [contame de qué se trata].",
+  } satisfies Discipline,
+
+  /* -------------------------------------------------------------- diseño */
+  diseno: {
+    heading: "Diseño y redes",
+    kicker: "Diseño y redes sociales",
+    intro:
+      "Diseño piezas gráficas y gestiono redes sociales como community manager. Trabajo con consultoras, organizaciones y emprendimientos que quieren comunicar mejor.",
+    does: [
+      "Diseño piezas para redes: posteos, carruseles, historias y banners.",
+      "Gestiono cuentas: estrategia de contenidos, publicación, community management, métricas y reportes.",
+      "Armo identidades visuales y campañas de comunicación institucional.",
+      "Edito videos cortos para reels y stories.",
+    ],
+    forWhom: "Consultoras, organizaciones y emprendimientos.",
+    projectsLabel: "Casos de redes y diseño",
+    projects: [
+      {
+        title: "Somos Consultoras",
+        kind: "Web y redes de un círculo de seis consultoras",
+        fields: [
+          { label: "Cliente o cuenta", value: "Somos Consultoras, Mar del Plata · Instagram @somos_consultoras" },
+          { label: "Objetivo", value: "Presentar al círculo y su primer evento: un desayuno de networking en Argentina Climate Week 2026." },
+          { label: "Qué hice", value: "Estrategia de comunicación, branding, gestión de redes, planificación de campañas, creación de contenido y comunicación institucional, trabajando directamente con las consultoras." },
+          { label: "Animación para stories", value: "[Archivo de la animación del logo, pendiente]" },
+          { label: "Resultado", value: "[Resultado: asistentes, alcance, consultas]" },
+        ],
+        link: "https://somosconsultoras.com.ar",
+      },
+      {
+        title: "OLA Productiva",
+        kind: "Comunicación y redes de una organización",
+        fields: [
+          { label: "Cliente o cuenta", value: "OLA Productiva · equipo de comunicación desde septiembre de 2026" },
+          { label: "Qué hice", value: "Planificación editorial, producción de contenidos y gestión de redes." },
+          { label: "Objetivo", value: "[Objetivo]" },
+          { label: "Resultado", value: "[Resultado: alcance, interacción, crecimiento]" },
+        ],
+        link: "https://www.olaproductiva.com.ar",
+      },
+      pendingProject("caso", ["Cliente o cuenta", "Objetivo", "Qué hice", "Resultado"]),
+    ] as Project[],
+    tools: ["Canva", "Figma", "Photopea", "CapCut", "Metricool"],
+    extraLabel: "Cómo trabajo",
+    extra: ["1. Primera reunión por Zoom o Meet para hacer el diagnóstico.", "2. Propuesta con plan y presupuesto.", "3. Producción, gestión y reportes."],
+    pricesLabel: "Servicios y precios base",
+    prices: [
+      consult("Pack de piezas para redes", "Posteos, carruseles, historias y banners."),
+      consult("Gestión mensual de redes", "Estrategia de contenidos, publicación, community management, métricas y reportes."),
+      consult("Edición de video para reels", "Videos cortos para reels y stories."),
+    ],
+    testimonialsLabel: "Qué dicen",
+    testimonials: sampleTestimonials,
+    ctaLabel: "Escribime por diseño o redes",
+    ctaNote: "Contame qué cuenta o marca tenés y qué necesitás.",
+    messageStarter: "Hola Mili, te escribo por diseño o redes sociales: [contame qué cuenta o marca tenés y qué necesitás].",
+  } satisfies Discipline,
+
+  /* -------------------------------------------------------- programación */
+  programacion: {
+    heading: "Programación",
+    kicker: "Webs, juegos y UI/UX",
+    intro:
+      "Programo webs y webjuegos y diseño interfaces (UI/UX). Esta página es uno de mis proyectos. Me gusta construir cosas con personalidad: mapas, mascotas, cursores y juegos chiquitos.",
+    does: [
+      "Programo webs: portfolios y sitios para emprendimientos.",
+      "Desarrollo webjuegos y prototipos con Godot.",
+      "Diseño interfaces UI/UX: pantallas, flujos y prototipos en Figma.",
+      "Hago cursores, íconos y mascotas de escritorio en pixel art, a pedido.",
+      "Armo character makers tipo Picrew, para que cada persona cree su personaje.",
+      "Armo kits para crear páginas: un zip con el código y una guía paso a paso, para personalizar sin programar.",
+    ],
+    forWhom: "Proyectos propios y clientes que quieren algo con identidad.",
+    projectsLabel: "Proyectos",
+    projects: [
+      {
+        title: "Milicenda (esta web)",
+        kind: "Web con mapa explorable",
+        fields: [
+          { label: "Qué es", value: "Mi portfolio, dibujado como un mapa para recorrer." },
+          { label: "Hecho con", value: "React, Vite, TypeScript y Tailwind." },
+          { label: "Mi rol", value: "Diseño, dibujo y programación." },
+          { label: "Qué aprendí", value: "[Qué aprendí y qué cambiaría]" },
+        ],
+        link: "",
+      },
+      {
+        title: "Web de Somos Consultoras",
+        kind: "Web de una sola página",
+        fields: [
+          { label: "Qué es", value: "La web de un círculo de seis consultoras de Mar del Plata, con secciones, formulario de contacto y página del primer evento." },
+          { label: "Mi rol", value: "Diseño y armado de la web." },
+          { label: "Hecho con", value: "[Herramientas]" },
+          { label: "Qué aprendí", value: "[Qué aprendí y qué cambiaría]" },
+        ],
+        link: "https://somosconsultoras.com.ar",
+      },
+      {
+        title: "Kit para armar páginas (zip)",
+        kind: "Producto digital · próximamente",
+        fields: [
+          { label: "Qué incluye", value: "Código listo, un bloque de ajustes para editar, looks prediseñados y una guía en PDF." },
+          { label: "Para quién", value: "Personas que quieren una página linda sin escribir código." },
+          { label: "Precio", value: "[Precio o \"pagá lo que quieras\"]" },
+          { label: "Disponibilidad", value: "[Fecha de salida]" },
+        ],
+        link: "",
+      },
+      pendingProject("webjuego o prototipo", ["Rol", "Herramientas", "Problema que resuelve", "Resultado"]),
+      pendingProject("proyecto de UI/UX", ["Rol", "Herramientas", "Problema que resuelve", "Resultado"]),
+    ] as Project[],
+    tools: ["Figma", "React", "TypeScript", "Godot", "HTML", "Python y Java (bases)"],
+    extraLabel: "Cómo trabajo un proyecto",
+    extra: ["[Paso 1: idea y alcance]", "[Paso 2: prototipo]", "[Paso 3: prueba con gente real]"],
+    pricesLabel: "Servicios y precios base",
+    prices: [
+      consult("Web simple", "Portfolio o sitio para un emprendimiento."),
+      consult("Prototipo de UI/UX", "Pantallas, flujos y prototipo en Figma."),
+      { name: "Kit para armar páginas (zip)", price: "[Precio]", detail: "Próximamente." },
+    ],
+    testimonialsLabel: "Qué dicen",
+    testimonials: sampleTestimonials,
+    ctaLabel: "Escribime por una web o un juego",
+    ctaNote: "Contame la idea, aunque todavía esté verde.",
+    messageStarter: "Hola Mili, te escribo por una web, un juego o una interfaz: [contame la idea].",
+  } satisfies Discipline,
+
+  /* ------------------------------------------------------------- dibujo */
   gallery: {
-    heading: "The Gallery",
-    kicker: "Finished drawings",
-    intro: "My first finished pieces. More coming soon, and later this will be split by type of work.",
-    /** Image paths live here. Empty string shows the drawn placeholder. */
+    heading: "Galería",
+    kicker: "Dibujos terminados",
+    intro: "Mis primeras obras terminadas. Van a sumarse más, separadas por tipo de trabajo.",
     items: [
       {
         id: "halloween-oc",
-        title: "Halloween OC",
+        title: "OC de Halloween",
         year: "2026",
         medium: "Digital, Krita",
-        blurb: "An original character for a gachapon contest on Discord.",
-        description: "Made for a Halloween gachapon contest in a Discord server.",
-        image: "",
+        blurb: "Personaje original de Halloween.",
+        description: "Hecho para un concurso de gachapon de Halloween en un servidor de Discord.",
+        image: halloweenOc,
         variant: "lantern" as const,
       },
       {
@@ -129,83 +363,129 @@ export const site = {
         title: "Minccino",
         year: "2026",
         medium: "Digital, Krita",
-        blurb: "A Pokémon fanart.",
-        description: "Fanart of Minccino.",
-        image: "",
+        blurb: "Fanart de Pokémon.",
+        description: "Fanart de Minccino leyendo en el living. Tengo la versión animada, que pasa de día a noche.",
+        image: minccinoImg,
+        variant: "windowsill" as const,
+      },
+      {
+        id: "tashiro",
+        title: "Tashiro",
+        year: "[Año]",
+        medium: "Digital, Krita",
+        blurb: "Chibi con fondo y sin fondo.",
+        description: "Chibi de Tashiro. Lo hago con fondo y también sin fondo, para usar como avatar o sticker.",
+        image: chibiImg,
+        variant: "windowsill" as const,
+      },
+      {
+        id: "yujin",
+        title: "Yujin",
+        year: "[Año]",
+        medium: "Digital, Krita",
+        blurb: "Retrato a partir de una foto.",
+        description: "Retrato en línea y color plano, hecho a partir de una foto de referencia.",
+        image: yujinImg,
         variant: "windowsill" as const,
       },
     ],
   },
 
-  /* -------------------------------------------------------- commissions */
   commissions: {
-    heading: "Commissions",
-    kicker: "Quest board",
-    status: "Commissions are closed right now.",
-    statusTag: "Closed",
+    heading: "Encargos",
+    kicker: "Tablón de misiones",
+    status: "Los encargos están abiertos. Se pagan con Nitro (Discord) o por transferencia. Escribime por Discord y lo coordinamos.",
+    statusTag: "Abiertos",
     intro:
-      "This is how commissions will work when I open them. Prices are a starting point and the exact numbers will be posted here soon.",
-    payments: "No upfront payment. Payment details will be shared when the board opens.",
-    turnaround: "It depends on the drawing. A sketch takes about 1 to 4 days.",
+      "Así funcionan los encargos. Los precios son una base. Los valores exactos se publican acá.",
+    payments: "Se paga con Nitro (Discord) o por transferencia a MercadoPago o Cuenta DNI. No pido pago por adelantado. Los datos de pago te los paso por Discord.",
+    turnaround: "Depende del dibujo. Un boceto tarda de 1 a 4 días.",
     rules: [
-      "Big changes are not accepted once the lineart is done.",
-      "I always ask you after the sketch, before going further.",
-      "The finished drawing is delivered without a signature.",
-      "From the finished sketch on, you can ask for a timelapse.",
-      "You can also ask for the Krita file.",
-      "Observations and notes are welcome at every step.",
-      "Commissions are arranged through Discord.",
+      "Después del lineart no acepto cambios grandes.",
+      "Te consulto después del boceto, antes de seguir.",
+      "Entrego el dibujo final sin firma.",
+      "Con el boceto terminado podés pedir un timelapse.",
+      "También podés pedir el archivo de Krita.",
+      "Podés dejar observaciones en cada paso.",
+      "Acordamos los encargos por Discord.",
+      "Tamaños de lienzo: cuadrado 1:1, banner, wallpaper, A4, A3 u otro a convenir.",
     ],
     prices: [
-      { name: "Icon", price: "Soon", detail: "A small portrait for your profile.", time: "Depends on the drawing" },
-      { name: "Bust", price: "Soon", detail: "Head and shoulders.", time: "Depends on the drawing" },
-      { name: "Waist up", price: "Soon", detail: "From the waist up.", time: "Depends on the drawing" },
-      { name: "Emotes and simple GIFs", price: "Soon", detail: "Small and expressive.", time: "Depends on the drawing" },
+      { name: "Ícono", price: "[Precio]", detail: "Un retrato chico para tu perfil.", time: "[Tiempo]" },
+      { name: "Busto", price: "[Precio]", detail: "Cabeza y hombros.", time: "[Tiempo]" },
+      { name: "Medio cuerpo", price: "[Precio]", detail: "De la cintura para arriba.", time: "[Tiempo]" },
+      { name: "Emotes y GIFs simples", price: "[Precio]", detail: "Chiquitos y expresivos.", time: "[Tiempo]" },
     ],
-    notDrawing: ["Not sure? Ask me first and I'll tell you what I can do."],
-    availability: "Closed for now. They open once the portfolio is ready.",
-    ctaLabel: "Say hi on Discord",
-    ctaNote: "You can write to me anytime, even when the board is closed.",
+    notDrawing: ["Lo consulto caso por caso. Escribime y te cuento."],
+    availability: "Abiertos. Escribime por Discord y coordinamos.",
+    ctaLabel: "Saludame por Discord",
+    ctaNote: "Contame qué querés dibujar y lo hablamos.",
+    testimonialsLabel: "Qué dicen",
+    testimonials: sampleTestimonials,
+    tabGallery: "Galería",
+    tabCommissions: "Encargos",
+    tabStationery: "Papelería",
+  },
+
+  /* ----------------------------------------------------------- papelería */
+  stationery: {
+    heading: "Papelería",
+    kicker: "Cosas para el escritorio",
+    intro: "Hago papelería con mis ilustraciones. [Cómo se fabrica y cómo se compra.]",
+    items: [
+      { name: "Washi tapes", detail: "[Diseños, medidas y cantidad por rollo]", price: "[Precio]" },
+      { name: "Stickers", detail: "[Tamaños y acabado, por ejemplo mate o brillante]", price: "[Precio]" },
+      { name: "Sticker sheets", detail: "[Qué diseños trae cada hoja]", price: "[Precio]" },
+      { name: "Memo pads", detail: "[Tamaño y cantidad de hojas]", price: "[Precio]" },
+      { name: "Prints", detail: "[Tamaños y papel]", price: "[Precio]" },
+    ],
+    availability: "[Disponibilidad: dónde y cuándo se pueden comprar]",
+    ctaLabel: "Escribime por papelería",
+    ctaNote: "Preguntame por stock, envíos o pedidos.",
+    messageStarter: "Hola Mili, te escribo por tu papelería (washi tapes, stickers, memo pads, sticker sheets o prints): [contame qué te interesa].",
   },
 
   /* -------------------------------------------------------------- about */
   about: {
-    heading: "About Me",
-    kicker: "Little cottage",
+    heading: "Sobre mí",
+    kicker: "Casita",
     name: "milic",
     intro:
-      "Hi, I'm milic! I illustrate, design, code, write, research and edit videos. I'm a community manager and a bit of a journalist: a little bit of everything. Here I share my art, with a soft spot for chibis.",
+      "Soy milic: comunicadora y periodista investigadora, diseñadora, community manager, dibujante y programadora. También escribo, edito videos y hago papelería: washi tapes, stickers, memo pads, sticker sheets y prints. Dibujo con debilidad por los chibis.",
     paragraphs: [
-      "I'm just getting started online. I share my art on X first, then on Instagram and other platforms, in English and Spanish.",
-      "Right now I'm building this portfolio, which is why the quest board is closed. Commissions will open once it's ready, and the rules and prices will be posted here first.",
+      "Comparto mi arte primero en X, y después en Instagram y otras plataformas. Publico en español y en inglés.",
+      "Trabajo en el equipo de comunicación de OLA Productiva y en la comunicación de Somos Consultoras, y hago freelance como community manager, diseñadora web e ilustradora.",
+      "Estoy armando este portfolio. Los encargos están abiertos por Discord. Cuando el portfolio esté listo, publico las reglas y los precios completos.",
     ],
-    draws: [
-      "A little bit of everything. The Gallery shows more!",
-    ],
+    nowLabel: "Novedades",
+    now: ["Noviembre de 2026: armando este portfolio y dibujando a Clocky.", "Noviembre de 2026: aprendiendo Figma y pixel art."],
     tools: [
-      { name: "Krita", note: "where most drawings come to life" },
-      { name: "Photopea", note: "quick edits and fixes" },
-      { name: "Canva", note: "layouts and graphics" },
-      { name: "Figma", note: "learning it to design my own world" },
-      { name: "CapCut", note: "video editing" },
+      { name: "Krita", note: "dibujo la mayoría de mis obras" },
+      { name: "Photopea", note: "ediciones y arreglos rápidos" },
+      { name: "Canva", note: "diseño de piezas y gráficos" },
+      { name: "Figma", note: "estoy aprendiendo a diseñar interfaces" },
+      { name: "CapCut", note: "edición de video" },
     ],
     facts: [
-      "Loves dogs and penguins.",
-      "Loves playing games.",
-      "Still learning Figma, and this map is part of the practice.",
+      "Me encantan los perros y los pingüinos.",
+      "Me encanta jugar.",
+      "Clocky, el cocodrilo de este mapa, es mi mascota: le gustan los girasoles.",
+      "Sigo aprendiendo Figma. Este mapa es parte de la práctica.",
     ],
-    /** Optional: "/art/me.png" */
     portrait: "",
-    signOff: "Thanks for visiting! Clocky will walk you out.",
+    signOff: "Gracias por visitar. Clocky te acompaña a la salida.",
   },
 
   /* ------------------------------------------------------------ contact */
   contact: {
-    heading: "Contact",
-    kicker: "The mailbox",
+    heading: "Contacto",
+    kicker: "El buzón",
     intro:
-      "For commissions, collaboration or a friendly hello. I speak English and Spanish, and my hours are Argentina time.",
-    /** Empty on purpose: the email block is hidden until you add one. */
+      "Escribime por encargos, colaboraciones o para saludar. Hablo español e inglés. Mi horario es el de Argentina. Cobro en pesos por MercadoPago o Cuenta DNI.",
+    pickLabel: "¿Qué necesitás?",
+    pickHint: "Elegí una opción. Armo un mensaje que podés copiar y enviarme por Discord.",
+    messageLabel: "Tu mensaje",
+    otherMessage: "Hola Mili, te escribo por: [contame qué necesitás].",
     email: "",
     emailNote: "",
     links: [
@@ -214,48 +494,73 @@ export const site = {
         label: "Discord",
         handle: "oshagang",
         url: "",
-        note: "Fastest replies. Commissions are arranged here.",
+        note: "Es la vía más rápida. Acá acordamos los encargos.",
       },
       {
         id: "instagram",
         label: "Instagram",
         handle: "@milic_art",
         url: "https://instagram.com/milic_art",
-        note: "Finished pieces.",
+        note: "Piezas terminadas y papelería.",
       },
       {
         id: "x",
         label: "X",
         handle: "@milic_art",
         url: "https://x.com/milic_art",
-        note: "Drawings and updates.",
+        note: "Dibujos y novedades.",
+      },
+      {
+        id: "cv",
+        label: "CV y kit de prensa",
+        handle: "[Enlace]",
+        url: "",
+        note: "[Currículum y presentación para medios y marcas.]",
       },
     ],
-    responseTime: "I reply within 3 to 4 days at most, much faster on Discord.",
-    copyLabel: "Copy email",
-    copiedLabel: "Copied",
+    responseTime: "Respondo en 3 a 4 días como máximo. Por Discord respondo más rápido.",
+    copyLabel: "Copiar mensaje",
+    copiedLabel: "¡Copiado!",
+    copyFail: "No pude copiar. Seleccioná el texto y copialo a mano.",
   },
 
-  /* -------------------------------------------------------------- labels */
+  loading: { text: "Cargando Milicenda…" },
+  welcome: {
+    title: "¡Hola! Esto es Milicenda",
+    text: "Soy milic: periodista, diseñadora, dibujante y programadora. Este mapa es mi portfolio y cada casita es un trabajo distinto.",
+    hint: "Podés recorrerlo tocando las casitas, o ir directo a la lista.",
+    notice: "Es una primera versión, pensada para probar cómo funciona la página y no la información escrita. Los textos todavía están en proceso.",
+  },
   labels: {
-    menu: "Places",
-    openPlace: "Open",
-    close: "Close",
+    menu: "Lugares",
+    openPlace: "Abrir",
+    close: "Cerrar",
     closeHint: "Esc",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    resetView: "Reset view",
-    previous: "Previous",
-    next: "Next",
-    viewPiece: "Open full size",
-    prices: "Prices",
-    rules: "How it works",
-    availability: "Availability",
-    notDrawing: "Not drawn here",
-    whatIDraw: "What I draw",
-    tools: "Tools",
-    littleFacts: "Small facts",
-    selected: "Selected",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    resetView: "Reiniciar vista",
+    previous: "Anterior",
+    next: "Siguiente",
+    viewPiece: "Ver en grande",
+    prices: "Precios",
+    rules: "Cómo funciona",
+    availability: "Disponibilidad",
+    notDrawing: "Lo que no dibujo",
+    tools: "Herramientas",
+    littleFacts: "Datos chiquitos",
+    whatIDo: "Qué hago",
+    forWhom: "Para quién",
+    pending: "Falta completar",
+    visit: "Abrir proyecto",
+    basePrices: "Precio base",
+    list: "Ver como lista",
+    welcomeMap: "Recorrer el mapa",
+    map: "Ver mapa",
+    write: "Escribime",
+    tabAbout: "Sobre mí",
+    tabContact: "Contacto",
+    prevPlace: "Lugar anterior",
+    nextPlace: "Lugar siguiente",
   },
 };
 
