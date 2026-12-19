@@ -52,6 +52,7 @@ function Txt({ children }: { children: string }) {
 }
 
 function Testimonials({ label, items }: { label: string; items: { quote: string; author: string }[] }) {
+  if (items.length === 0) return null;
   return (
     <section>
       <h3 className="font-display text-lg">{label}</h3>
@@ -107,7 +108,6 @@ function Lightbox({
       <div className="flex w-full max-w-3xl items-center justify-between gap-3">
         <p className="font-display text-sm font-bold text-paper">
           {item.title}
-          <span className="ml-2 font-body text-xs font-normal text-paper/70">{item.year}</span>
         </p>
         <button
           ref={closeRef}
@@ -210,7 +210,7 @@ function GalleryBody() {
                   {item.title}
                 </span>
                 <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
-                  {item.medium} · {item.year}
+                  {item.medium}
                 </span>
               </span>
             </button>

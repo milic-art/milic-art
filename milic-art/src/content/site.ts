@@ -59,10 +59,8 @@ export type Discipline = {
 /** Todavía no hay precios fijos: se consultan. Cuando los haya, se cambia "A consultar" por el valor. */
 const consult = (name: string, detail: string) => ({ name, price: "A consultar", detail });
 
-const sampleTestimonials = [
-  { quote: "[Frase de ejemplo de una persona o marca con la que trabajaste.]", author: "[Nombre, cargo o cuenta]" },
-  { quote: "[Otra frase de ejemplo.]", author: "[Nombre, cargo o cuenta]" },
-];
+/** Sin testimonios por decisión de Mari (no le gustan en páginas web). */
+const sampleTestimonials: { quote: string; author: string }[] = [];
 
 const pendingProject = (kind: string, fields: string[]): Project => ({
   title: "[Título]",
@@ -351,7 +349,6 @@ export const site = {
       {
         id: "halloween-oc",
         title: "OC de Halloween",
-        year: "2026",
         medium: "Digital, Krita",
         blurb: "Personaje original de Halloween.",
         description: "Hecho para un concurso de gachapon de Halloween en un servidor de Discord.",
@@ -361,7 +358,6 @@ export const site = {
       {
         id: "minccino",
         title: "Minccino",
-        year: "2026",
         medium: "Digital, Krita",
         blurb: "Fanart de Pokémon.",
         description: "Fanart de Minccino leyendo en el living. Tengo la versión animada, que pasa de día a noche.",
@@ -371,7 +367,6 @@ export const site = {
       {
         id: "tashiro",
         title: "Tashiro",
-        year: "[Año]",
         medium: "Digital, Krita",
         blurb: "Chibi con fondo y sin fondo.",
         description: "Chibi de Tashiro. Lo hago con fondo y también sin fondo, para usar como avatar o sticker.",
@@ -381,7 +376,6 @@ export const site = {
       {
         id: "yujin",
         title: "Yujin",
-        year: "[Año]",
         medium: "Digital, Krita",
         blurb: "Retrato a partir de una foto.",
         description: "Retrato en línea y color plano, hecho a partir de una foto de referencia.",
@@ -397,27 +391,32 @@ export const site = {
     status: "Los encargos están abiertos. Se pagan con Nitro (Discord) o por transferencia. Escribime por Discord y lo coordinamos.",
     statusTag: "Abiertos",
     intro:
-      "Así funcionan los encargos. Los precios son una base. Los valores exactos se publican acá.",
-    payments: "Se paga con Nitro (Discord) o por transferencia a MercadoPago o Cuenta DNI. No pido pago por adelantado. Los datos de pago te los paso por Discord.",
-    turnaround: "Depende del dibujo. Un boceto tarda de 1 a 4 días.",
+      "Así funcionan los encargos. Los valores se publican acá en dólares y en pesos argentinos.",
+    payments: "Se paga con Nitro (Discord) o por transferencia a MercadoPago o Cuenta DNI. Pido una seña del 60 % después del boceto y el resto al entregar el dibujo. Los datos de pago te los paso por Discord.",
+    turnaround: "El tiempo depende de la complejidad del dibujo y de mi disponibilidad. Un boceto tarda de 1 a 4 días.",
     rules: [
       "Después del lineart no acepto cambios grandes.",
-      "Te consulto después del boceto, antes de seguir.",
+      "Podés pedir hasta tres modelos de boceto, bien distintos entre sí (al menos un 70 % de diferencia). Elegís uno o armamos uno nuevo a partir de ellos.",
+      "Las revisiones en la etapa de boceto no tienen un límite fijo: depende del pedido.",
+      "Un segundo personaje en el mismo dibujo suma un 80 % o más, según el dibujo.",
+      "Los fondos se cotizan aparte. También hago fondos solos.",
+      "Para uso comercial, escribime y lo hablamos.",
+      "Si algo no me hace sentir cómoda o me resulta muy difícil de realizar, puedo rechazar el pedido.",
       "Entrego el dibujo final sin firma.",
       "Con el boceto terminado podés pedir un timelapse.",
       "También podés pedir el archivo de Krita.",
       "Podés dejar observaciones en cada paso.",
-      "Acordamos los encargos por Discord.",
+      "Acordamos los encargos por Discord o por mensaje directo.",
       "Tamaños de lienzo: cuadrado 1:1, banner, wallpaper, A4, A3 u otro a convenir.",
     ],
     prices: [
-      { name: "Ícono", price: "[Precio]", detail: "Un retrato chico para tu perfil.", time: "[Tiempo]" },
-      { name: "Busto", price: "[Precio]", detail: "Cabeza y hombros.", time: "[Tiempo]" },
-      { name: "Medio cuerpo", price: "[Precio]", detail: "De la cintura para arriba.", time: "[Tiempo]" },
-      { name: "Emotes y GIFs simples", price: "[Precio]", detail: "Chiquitos y expresivos.", time: "[Tiempo]" },
+      { name: "Ícono", price: "[Precio]", detail: "Un retrato chico para tu perfil.", time: "Depende del dibujo" },
+      { name: "Busto", price: "[Precio]", detail: "Cabeza y hombros.", time: "Depende del dibujo" },
+      { name: "Medio cuerpo", price: "[Precio]", detail: "De la cintura para arriba.", time: "Depende del dibujo" },
+      { name: "Emotes y GIFs simples", price: "[Precio]", detail: "Chiquitos y expresivos.", time: "Depende del dibujo" },
     ],
-    notDrawing: ["Lo consulto caso por caso. Escribime y te cuento."],
-    availability: "Abiertos. Escribime por Discord y coordinamos.",
+    notDrawing: ["NSFW fuerte", "Gore de ningún tipo"],
+    availability: "Abiertos. Mi lista de espera nunca se llena: abro y cierro los cupos para que nadie espere de más.",
     ctaLabel: "Saludame por Discord",
     ctaNote: "Contame qué querés dibujar y lo hablamos.",
     testimonialsLabel: "Qué dicen",
@@ -431,7 +430,7 @@ export const site = {
   stationery: {
     heading: "Papelería",
     kicker: "Cosas para el escritorio",
-    intro: "Hago papelería con mis ilustraciones. [Cómo se fabrica y cómo se compra.]",
+    intro: "Diseño papelería con mis ilustraciones: te entrego el archivo para que lo imprimas. Puede ser un diseño ya hecho o uno personalizado solo para vos, que cuesta más. Es para uso propio. Si lo querés usar comercialmente, el valor es mayor: consultame.",
     items: [
       { name: "Washi tapes", detail: "[Diseños, medidas y cantidad por rollo]", price: "[Precio]" },
       { name: "Stickers", detail: "[Tamaños y acabado, por ejemplo mate o brillante]", price: "[Precio]" },
@@ -439,7 +438,7 @@ export const site = {
       { name: "Memo pads", detail: "[Tamaño y cantidad de hojas]", price: "[Precio]" },
       { name: "Prints", detail: "[Tamaños y papel]", price: "[Precio]" },
     ],
-    availability: "[Disponibilidad: dónde y cuándo se pueden comprar]",
+    availability: "Próximamente. Va a salir con un pack temático que trae una pieza de cada tipo.",
     ctaLabel: "Escribime por papelería",
     ctaNote: "Preguntame por stock, envíos o pedidos.",
     messageStarter: "Hola Mili, te escribo por tu papelería (washi tapes, stickers, memo pads, sticker sheets o prints): [contame qué te interesa].",
@@ -481,7 +480,7 @@ export const site = {
     heading: "Contacto",
     kicker: "El buzón",
     intro:
-      "Escribime por encargos, colaboraciones o para saludar. Hablo español e inglés. Mi horario es el de Argentina. Cobro en pesos por MercadoPago o Cuenta DNI.",
+      "Escribime por encargos, colaboraciones o para saludar. Hablo español e inglés. Mi horario es el de Argentina. Los precios van en dólares y en pesos argentinos. En pesos se paga por MercadoPago o Cuenta DNI.",
     pickLabel: "¿Qué necesitás?",
     pickHint: "Elegí una opción. Armo un mensaje que podés copiar y enviarme por Discord.",
     messageLabel: "Tu mensaje",
