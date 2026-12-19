@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hints, site, type PlaceId } from "./content";
-import { GuideCompanion, ListView, MobileDock, SiteHeader, Welcome, Cargando } from "./components/SiteChrome";
+import { GuideCompanion, ListView, MobileDock, SiteHeader, Welcome, Cargando, SecretBook } from "./components/SiteChrome";
 import { MapStage } from "./components/MapStage";
 import { PlacePanel } from "./components/PlacePanel";
 import { useClocky } from "./components/useClocky";
@@ -247,14 +247,16 @@ export default function App() {
             ? hints.allDiscovered
             : hints.discovered(visited.length, places.length)}
         </p>
-        <p
-          className={`rounded-full border-2 px-3 py-1 font-display text-[12px] font-bold transition-colors ${
-            secretFlash ? "border-ink bg-orange-deep text-chalk" : "border-ink/20 bg-chalk/90 text-ink-soft"
-          }`}
-        >
-          {secretFlash && secrets.length < SECRET_TOTAL ? `${hints.newSecret} ` : ""}
-          {secrets.length >= SECRET_TOTAL ? hints.allSecrets : hints.secrets(secrets.length, SECRET_TOTAL)}
-        </p>
+        <SecretBook
+          found={secrets}
+          total={SECRET_TOTAL}
+          flash={secretFlash}
+          onReset={() => {
+            setSecrets([]);
+            try { window.localStorage.removeItem("milicenda-secretos"); } catch { /* sin almacenamiento */ }
+            pokes.current = 0;
+          }}
+        />
       </div>
 
       <MobileDock activeId={activeId} onOpen={openPlace} />

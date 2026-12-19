@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { site, type PlaceId } from "../content";
+import { useEffect, useState } from "react";
+import { hints, site, type PlaceId } from "../content";
 import { ClockyArt } from "./ClockyArt";
 
 function PlaceGlyph({ id, className = "h-4 w-4" }: { id: PlaceId; className?: string }) {
@@ -328,6 +328,72 @@ export function Cargando({ listo }: { listo: boolean }) {
       <div className="h-3 w-48 overflow-hidden rounded-full border-2 border-ink bg-chalk">
         <div className="carga-barra h-full w-1/3 bg-orange-deep" />
       </div>
+    </div>
+  );
+}
+
+/** Contador de secretos: es un botón que abre una libreta con los 6 casilleros, una pista por cada uno y el reinicio. */
+export function SecretBook({ found, total, flash, onReset }: { found: string[]; total: number; flash: boolean; onReset: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [ask, setAsk] = useState(false);
+  const b = hints.secretBook;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setAsk(false); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const label = found.length >= total ? hints.allSecrets : hints.secrets(found.length, total);
+  return (
+    <div className="pointer-events-auto relative flex flex-col items-end">
+      <button
+        type="button"
+        onClick={() => { setOpen((v) => !v); setAsk(false); }}
+        aria-expanded={open}
+        aria-label={`${label}. ${open ? b.close : b.open}`}
+        className={`min-h-[32px] rounded-full border-2 px-3 py-1 font-display text-[12px] font-bold transition-colors ${
+          flash ? "border-ink bg-orange-deep text-chalk" : "border-ink/20 bg-chalk/90 text-ink-soft hover:border-ink/50"
+        }`}
+      >
+        {flash && found.length < total ? `${hints.newSecret} ` : ""}
+        {label}
+      </button>
+      {open && (
+        <section
+          aria-label={b.title}
+          className="mt-2 w-[min(320px,calc(100vw-24px))] rounded-2xl border-2 border-ink bg-chalk p-3 text-ink shadow-[0_4px_0_rgba(75,58,42,0.8)]"
+        >
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h2 className="font-display text-[14px] font-bold">{b.title}</h2>
+            <button type="button" onClick={() => { setOpen(false); setAsk(false); }} aria-label={b.close} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink/30 font-display text-[14px] font-bold">×</button>
+          </div>
+          <ol className="flex flex-col gap-1.5">
+            {b.items.map((it, i) => {
+              const ok = found.includes(it.id);
+              return (
+                <li key={it.id} className={`rounded-xl border-2 px-2.5 py-1.5 ${ok ? "border-ink/40 bg-white/70" : "border-dashed border-ink/30"}`}>
+                  <p className="font-display text-[12.5px] font-bold">
+                    <span aria-hidden="true">{ok ? "✓ " : `${i + 1}. `}</span>
+                    {ok ? it.name : b.unknown}
+                  </p>
+                  <p className="text-[12px] leading-snug text-ink-soft">{ok ? "" : it.hint}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {!ask ? (
+              <button type="button" onClick={() => setAsk(true)} disabled={found.length === 0} className="rounded-full border-2 border-ink/30 px-3 py-1 font-display text-[12px] font-bold disabled:opacity-40">{b.reset}</button>
+            ) : (
+              <>
+                <span className="text-[12px]">{b.resetAsk}</span>
+                <button type="button" onClick={() => { onReset(); setAsk(false); }} className="rounded-full border-2 border-ink bg-orange-deep px-3 py-1 font-display text-[12px] font-bold text-chalk">{b.resetYes}</button>
+                <button type="button" onClick={() => setAsk(false)} className="rounded-full border-2 border-ink/30 px-3 py-1 font-display text-[12px] font-bold">{b.resetNo}</button>
+              </>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
