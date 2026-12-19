@@ -295,7 +295,7 @@ export const site = {
         kind: "Web con mapa explorable",
         fields: [
           { label: "Qué es", value: "Mi portfolio, dibujado como un mapa para recorrer." },
-          { label: "Hecho con", value: "React, Vite, TypeScript y Tailwind." },
+          { label: "Hecho con", value: "React, TypeScript y Vite. Pixel art con Python, Aseprite y retoques en Krita." },
           { label: "Mi rol", value: "Diseño, dibujo y programación." },
           { label: "Qué aprendí", value: "[Qué aprendí y qué cambiaría]" },
         ],
